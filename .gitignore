@@ -8,6 +8,8 @@ resources/
 # To release a session: git rm -r --cached s0X/ && git add -f s0X/ && git commit
 s*/solution/
 s*/test_live.py
+s*/tests/live_eval*.py
+s*/data/live_eval*.py
 s*/instructor_notes.md
 s*/instructor_notes_*.md
 s*/CLAUDE_CODE_PROMPTS.md
@@ -27,7 +29,6 @@ reference/
 LIVE_EVAL.md
 scratchpad/
 _pre_mcp_adapters_backup_*/
-s10b/
 s11/
 s12/app.py
 
