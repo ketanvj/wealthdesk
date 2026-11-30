@@ -37,7 +37,7 @@ import re
 from langchain_chroma import Chroma
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_huggingface import HuggingFaceEmbeddings
-from langgraph.graph import END, StateGraph
+from langgraph.graph import END, START, StateGraph
 
 from .config import (
     CLASSIFY_SYSTEM,
@@ -221,7 +221,7 @@ def _rates_respond(state: WealthDeskState) -> dict:
 #   builder = StateGraph(WealthDeskState)
 #   builder.add_node("retrieve_docs", _doc_retrieve)
 #   builder.add_node("respond",       _doc_respond)
-#   builder.set_entry_point("retrieve_docs")
+#   builder.add_edge(START, "retrieve_docs")
 #   builder.add_edge("retrieve_docs", "respond")
 #   builder.add_edge("respond",       END)
 #   return builder.compile()   ← compile() converts blueprint → executable graph
@@ -251,7 +251,7 @@ def create_documents_agent():
 # Shape:
 #   builder = StateGraph(WealthDeskState)
 #   builder.add_node("respond", _rates_respond)
-#   builder.set_entry_point("respond")
+#   builder.add_edge(START, "respond")
 #   builder.add_edge("respond", END)
 #   return builder.compile()
 #

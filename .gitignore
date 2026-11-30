@@ -29,7 +29,6 @@ reference/
 LIVE_EVAL.md
 scratchpad/
 _pre_mcp_adapters_backup_*/
-s12/app.py
 
 # Cohort 2 progressive release -- remove a line here before each session
 s03/solution/
@@ -44,14 +43,12 @@ s07/solution/
 s08/
 s09/
 s10/
-s12/
 s13/
+s13b/
 s14/
-s14b/
 s15/
 s16/
 s17/
-s18/
 
 # Generated files -- recreate with seed.py and ingest.py
 data/bnb_data.db

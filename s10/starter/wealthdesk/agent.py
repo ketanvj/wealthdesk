@@ -3,7 +3,7 @@ import sqlite3
 from uuid import uuid4
 
 from langgraph.checkpoint.sqlite import SqliteSaver
-from langgraph.graph import END, StateGraph
+from langgraph.graph import END, START, StateGraph
 
 from .config import CHECKPOINT_DB, MCP_SERVER_PATH
 from .nodes import (
@@ -21,6 +21,9 @@ from .state import WealthDeskState
 # TODO 5 of 5 — implement build_graph()
 # ---------------------------------------------------------------------------
 # Wire the supervisor graph. Five nodes; one conditional edge from classify.
+#
+# Entry point (use START, not set_entry_point):
+#   builder.add_edge(START, "classify")
 #
 # Node names:
 #   "classify"
