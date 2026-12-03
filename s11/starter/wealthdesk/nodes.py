@@ -59,7 +59,8 @@ from .config import (
     VECTORSTORE_DIR,
 )
 from .state import WealthDeskState
-from .tools import _run_tool, classifier_llm, llm, llm_with_tools
+from .tools import _run_tool, classifier_llm, docs_llm, llm, llm_with_tools
+from . import tools as _tools
 
 vectorstore = None
 
@@ -304,7 +305,7 @@ def _doc_respond(state: WealthDeskState) -> dict:
     messages.append(HumanMessage(content=state["customer_message"]))
 
     try:
-        result        = llm.invoke(messages)
+        result        = docs_llm.invoke(messages)
         response_text = result.content
     except Exception as e:
         print(f"[WealthDesk] Documents Agent LLM error: {e}")
@@ -321,6 +322,13 @@ def _doc_respond(state: WealthDeskState) -> dict:
 
 def _rates_respond(state: WealthDeskState) -> dict:
     """Rates Agent node: answer using MCP tool calls for live rate/branch data."""
+    if not _tools.mcp_tools:
+        return {
+            "response": (
+                "I'm unable to retrieve current rates at this time. "
+                "Please visit your nearest BNB branch or call our helpline for today's rates."
+            )
+        }
     history  = state.get("history", [])
     messages = [SystemMessage(content=SYSTEM_PROMPT)]
     for turn in history:

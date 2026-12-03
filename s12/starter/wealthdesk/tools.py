@@ -15,6 +15,7 @@ from langchain_groq import ChatGroq
 from .config import (
     CLASSIFIER_MAX_TOKENS,
     CLASSIFIER_MODEL,
+    DOCS_MAX_TOKENS,
     GROQ_API_KEY,
     MAX_TOKENS,
     MCP_SERVER_PATH,
@@ -27,6 +28,13 @@ llm = ChatGroq(
     model=MODEL_NAME,
     temperature=TEMPERATURE,
     max_tokens=MAX_TOKENS,
+)
+
+docs_llm = ChatGroq(
+    api_key=GROQ_API_KEY,
+    model=MODEL_NAME,
+    temperature=TEMPERATURE,
+    max_tokens=DOCS_MAX_TOKENS,
 )
 
 classifier_llm = ChatGroq(
@@ -55,10 +63,17 @@ async def _load_tools():
         return await adapter.list_tools()
 
 
-mcp_tools      = asyncio.run(_load_tools())
+try:
+    mcp_tools = asyncio.run(_load_tools())
+except Exception as _mcp_err:
+    print(f"[WealthDesk] WARNING: MCP server unavailable ({_mcp_err}). Rate/branch tools disabled.")
+    mcp_tools = []
+
 _tool_registry = {t.name: t for t in mcp_tools}
 
-llm_with_tools = llm.bind_tools(mcp_tools)
+# Only bind tools when MCP loaded successfully — bind_tools([]) still allows
+# the LLM to hallucinate tool calls, causing a 400 from the API.
+llm_with_tools = llm.bind_tools(mcp_tools) if mcp_tools else llm
 
 
 def _extract_text(result) -> str:

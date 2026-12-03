@@ -17,7 +17,8 @@ MODEL_NAME            = "openai/gpt-oss-120b"  # primary: higher daily token lim
 CLASSIFIER_MODEL      = "openai/gpt-oss-20b"
 CLASSIFIER_MAX_TOKENS = 200
 TEMPERATURE = 0.3
-MAX_TOKENS  = 300
+MAX_TOKENS       = 300   # rates agent — LLM06:2026 Unbounded Consumption cap
+DOCS_MAX_TOKENS  = 600   # documents agent — multi-loan lists need more room
 
 SYSTEM_PROMPT = """You are WealthDesk, the AI banking assistant at Bharat National Bank (BNB).
 

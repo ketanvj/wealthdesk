@@ -23,7 +23,8 @@ from .config import (
     VECTORSTORE_DIR,
 )
 from .state import WealthDeskState
-from .tools import _run_tool, classifier_llm, llm, llm_with_tools
+from .tools import _run_tool, classifier_llm, docs_llm, llm, llm_with_tools
+from . import tools as _tools
 
 # ---------------------------------------------------------------------------
 # S12: Token streaming hook
@@ -232,12 +233,14 @@ def _doc_respond(state: WealthDeskState) -> dict:
         # callable by app.py before graph.invoke(). Your job:
         #
         #   if _stream_callback is not None:
-        #       Use llm.stream(messages) to iterate over chunks.
+        #       Use docs_llm.stream(messages) to iterate over chunks.
         #       For each chunk, if chunk.content is non-empty:
         #         - append it to response_text
         #         - call _stream_callback(chunk.content) to push it to the UI
         #   else:
-        #       Fall back to llm.invoke(messages).content (silent, no streaming).
+        #       Fall back to docs_llm.invoke(messages).content (silent, no streaming).
+        #
+        # Note: docs_llm (not llm) — higher token limit for multi-loan doc lists.
         #
         # Hint: llm.stream() returns an iterator of AIMessageChunk objects.
         # Each chunk has a .content attribute (empty string when no token yet).
@@ -258,6 +261,14 @@ def _doc_respond(state: WealthDeskState) -> dict:
 
 
 def _rates_respond(state: WealthDeskState) -> dict:
+    if not _tools.mcp_tools:
+        response_text = (
+            "I'm unable to retrieve current rates at this time. "
+            "Please visit your nearest BNB branch or call our helpline for today's rates."
+        )
+        if _stream_callback is not None:
+            _stream_callback(response_text)
+        return {"response": response_text}
     history  = state.get("history", [])
     messages = [SystemMessage(content=SYSTEM_PROMPT)]
     for turn in history:
