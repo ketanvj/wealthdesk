@@ -4,7 +4,7 @@ from uuid import uuid4
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.checkpoint.sqlite import SqliteSaver
-from langgraph.graph import END, StateGraph
+from langgraph.graph import END, START, StateGraph
 
 from .config import CHECKPOINT_DB, MCP_SERVER_PATH
 from .nodes import (
@@ -28,7 +28,7 @@ def build_graph(checkpointer=None):
     builder.add_node("escalate",             escalate)
     builder.add_node("decline",              decline)
 
-    builder.set_entry_point("classify")
+    builder.add_edge(START, "classify")
     builder.add_conditional_edges("classify", route_supervisor, {
         "call_documents_agent": "call_documents_agent",
         "call_rates_agent":     "call_rates_agent",

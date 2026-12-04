@@ -42,7 +42,7 @@ from langchain_chroma import Chroma
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_huggingface import HuggingFaceEmbeddings
 from langsmith import traceable
-from langgraph.graph import END, StateGraph
+from langgraph.graph import END, START, StateGraph
 
 from .config import (
     CLASSIFY_SYSTEM,
@@ -224,7 +224,7 @@ def route_compliance(state: WealthDeskState) -> str:
 #   builder = StateGraph(WealthDeskState)
 #   builder.add_node("check_sebi", check_sebi)
 #   builder.add_node("revise",     revise_response)
-#   builder.set_entry_point("check_sebi")
+#   builder.add_edge(START, "check_sebi")
 #   builder.add_conditional_edges(
 #       "check_sebi",
 #       route_compliance,
@@ -384,7 +384,7 @@ def create_documents_agent():
     builder = StateGraph(WealthDeskState)
     builder.add_node("retrieve_docs", _doc_retrieve)
     builder.add_node("respond",       _doc_respond)
-    builder.set_entry_point("retrieve_docs")
+    builder.add_edge(START, "retrieve_docs")
     builder.add_edge("retrieve_docs", "respond")
     builder.add_edge("respond",       END)
     return builder.compile()
@@ -394,7 +394,7 @@ def create_rates_agent():
     """Return a compiled Rates Agent sub-graph (respond → END)."""
     builder = StateGraph(WealthDeskState)
     builder.add_node("respond", _rates_respond)
-    builder.set_entry_point("respond")
+    builder.add_edge(START, "respond")
     builder.add_edge("respond", END)
     return builder.compile()
 
