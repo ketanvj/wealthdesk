@@ -31,6 +31,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import streamlit as st
+import streamlit.components.v1 as _components
 from dotenv import load_dotenv
 
 # --- Path setup ---
@@ -328,6 +329,18 @@ def _sidebar() -> None:
             st.rerun()
 
 
+def _scroll_to_bottom() -> None:
+    _components.html(
+        """<script>
+            window.parent.document
+                .querySelector('[data-testid="stMain"]')
+                .scrollTo(0, 999999);
+        </script>""",
+        height=0,
+        scrolling=False,
+    )
+
+
 def _render_history() -> None:
     """Replay all past messages from session_state into the chat UI.
 
@@ -360,6 +373,8 @@ def _render_history() -> None:
             if assistant_idx < len(routes):
                 st.caption(routes[assistant_idx])  # st.caption(): small grey text rendered below the bubble
             assistant_idx += 1
+    if messages:
+        _scroll_to_bottom()
 
 
 def _handle_hitl() -> bool:
