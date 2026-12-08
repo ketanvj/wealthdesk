@@ -1,11 +1,11 @@
-# WealthDesk -- In-Class Build
+# WealthDesk — In-Class Build
 
 **Agentic AI Engineering, Batch 2 (October 2026)**
 
 WealthDesk is the AI banking assistant for Bharat National Bank (BNB) that you build
-session by session across the course. By Session 16 it is a multi-agent system with a
-Streamlit UI, ChromaDB RAG, SQLite tool calls, MCP integration, compliance filtering,
-LangSmith observability, and a Docker deployment.
+session by session across the course. By Session 14 it is a production-ready multi-agent
+system with a Streamlit UI, ChromaDB RAG, SQLite tool calls, MCP integration, compliance
+filtering, security guardrails, LangSmith observability, and a Docker deployment.
 
 ---
 
@@ -93,14 +93,14 @@ wealthdesk/
     bnb_data.db         Generated -- do not commit (in .gitignore)
     vectorstore/        Generated -- do not commit (in .gitignore)
 
-  s01/                  Session 1: Basic Conversational Agent (US-01)
+  s01/                  Session 1: Basic Conversational Agent
     starter/            Your starting point -- fill in the TODOs
       wealthdesk/       The agent package (agent.py, nodes.py, config.py, state.py, tools.py)
       langgraph.json    LangGraph Studio config
     solution/           Reference solution (same package layout)
     tests/test_s01.py   Unit tests (run with: pytest s01/tests/ -v)
 
-  s02/ ... s16/         Added as the course progresses
+  s02/ ... s14/         Added as the course progresses
 
   requirements.txt      All packages for all sessions (install once)
   .env.example          Template for your .env file
@@ -111,24 +111,24 @@ wealthdesk/
 
 ## Session Map
 
-| Session | Story | What You Build |
-|---|---|---|
-| Pre-S1 | US-00 | Data layer: SQLite + ChromaDB setup (seed.py, ingest.py) |
-| S1 | US-01 | Terminal chatbot with single-turn Groq + LangGraph |
-| S2 | US-02 | Multi-turn memory with SQLite checkpointer |
-| S3 | US-07 | Query routing: SIMPLE vs COMPLEX, RM escalation |
-| S4 | US-03 | ChromaDB RAG: policy document retrieval |
-| S5 | US-04 | SQLite tool calls: live rate and branch lookup |
-| S6 | US-05 | Baseline evaluation: 40-question golden dataset, LLM-as-judge |
-| S7 | US-06 pt.1 | MCP server setup and tool wrapping |
-| S8 | US-06 pt.2 | Agent calls tools via MCP protocol |
-| S9 | US-08+10 | Compliance filter (SEBI/DPDP) + LangSmith tracing |
-| S10 | US-11 pt.1 + US-09 | Multi-agent: Supervisor, Documents Agent, Rates Agent |
-| S12 | US-11 pt.2 | Multi-agent system complete: perf gate + Streamlit skeleton |
-| S13 | US-12+16 | Streamlit UI + Human-in-the-Loop approval |
-| S14 | US-14 | Security and guardrails (OWASP LLM Top 10 + DPDP Act) |
-| S15 | US-13 | Dockerfile + Docker run + cloud deployment |
-| S16 | US-16 | FastAPI + SSE MCP + web frontend (production REST API) |
+| Session | What You Build |
+|---|---|
+| Pre-S1 | Data layer: SQLite + ChromaDB setup (seed.py, ingest.py) |
+| S1 | Terminal chatbot: single-turn Groq LLM + LangGraph |
+| S2 | Multi-turn memory with LangGraph checkpointer |
+| S3 | Query routing: POLICY / RATES / COMPLEX / OUT_OF_SCOPE |
+| S4 | ChromaDB RAG: policy document retrieval + LangSmith tracing |
+| S5 | SQLite tool calls: live rate and branch lookup |
+| S6 | Baseline evaluation: LLM-as-judge with LangSmith Evaluate |
+| S7 | MCP server: expose SQLite tools over the MCP protocol |
+| S8 | MCP agent: call tools via MCP in a LangGraph while-loop |
+| S9 | Compliance filter (SEBI/DPDP) + LangSmith tracing |
+| S10 | Multi-agent: Supervisor → Documents Agent + Rates Agent |
+| S11 | Compliance as a standalone subgraph agent |
+| S12 | Streamlit chat UI + Human-in-the-Loop (HITL) approval flow |
+| S12b | Persistent cross-session memory with SqliteSaver |
+| S13 | Security and guardrails: PII detection, prompt injection, LlamaGuard |
+| S14 | Cloud deployment: Dockerfile + Docker run + Streamlit Community Cloud |
 
 ---
 
