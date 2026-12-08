@@ -401,6 +401,8 @@ def _rates_respond(state: WealthDeskState) -> dict:
                 if chunk.content:
                     response_text += chunk.content
                     _stream_callback(chunk.content)
+            if not response_text:
+                response_text = result.content or "I am temporarily unavailable. Please try again in a moment."
         else:
             response_text = result.content or "I am temporarily unavailable. Please try again in a moment."
 
