@@ -1,17 +1,16 @@
 FROM python:3.11-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential curl \
-    && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
 # Layer 2a: Python dependencies (slow — cached unless requirements.txt changes)
 COPY requirements.txt .
-# Install CPU-only PyTorch first — prevents pip from pulling the 2 GB CUDA build
-# that sentence-transformers would otherwise trigger.
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
-RUN pip install --no-cache-dir -r requirements.txt
+# Install CPU-only PyTorch first — prevents pip from pulling the 2 GB CUDA build.
+# build-essential is removed in the same layer so it doesn't bloat the final image.
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential curl \
+    && pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir -r requirements.txt \
+    && apt-get purge -y --auto-remove build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
 # Layer 2b: Pre-download embedding model so the first query is instant.
 # Without this, sentence-transformers downloads ~90 MB at first use — a 30s cold-start.
