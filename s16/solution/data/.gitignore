@@ -1,0 +1,2 @@
+# ChromaDB vectorstore — regenerate with: python ingest_sebi.py
+sebi_vectorstore/

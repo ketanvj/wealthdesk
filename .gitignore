@@ -45,9 +45,9 @@ s08/
 s09/
 s10/
 s13b/
-s15/
-s16/
-s17/
+
+# S16 SEBI vectorstore — regenerate with ingest_sebi.py before class
+s16/solution/data/sebi_vectorstore/
 
 # Generated files -- recreate with seed.py and ingest.py
 data/bnb_data.db
